@@ -6,9 +6,7 @@ from tkinter import messagebox
 from tkinter import font
 from tkinter import ttk
 from turtle import left, width
-from cffi import VerificationError
 
-from numpy import tile
 import DataBase
 
 # Criar Windows
@@ -52,16 +50,14 @@ def Login():
     Pass = PassEntry.get()
 
     DataBase.cursor.execute("""
-    SELECT User, Password FROM Users WHERE User = ? and Password = ?
-    """, (User, Pass))
-    print("Logou")
+    SELECT Password FROM Users WHERE User = ?
+    """, (User,))
 
     VerifyLogin = DataBase.cursor.fetchone()
-    try:
-        if (User in VerifyLogin and Pass in VerifyLogin):
-            messagebox.showinfo(title="Login Info", message="Acesso Confirmardo")
-    except:
-            messagebox.showerror(title="Login Info", message="Acesso Negado")
+    if VerifyLogin and DataBase.verify_password(Pass, VerifyLogin[0]):
+        messagebox.showinfo(title="Login Info", message="Acesso Confirmado")
+    else:
+        messagebox.showerror(title="Login Info", message="Acesso Negado")
 
 
 """Tupan acha o erro dessa porra ! lkkkk
@@ -89,7 +85,7 @@ def Register():
     ValPassLabel = Label(RightFrame, text= "Password: ", font=("Century Gothic", 20), bg="MIDNIGHTBLUE", fg="white")
     ValPassLabel.place(x=5, y=190)
 
-    ValPassEntry = ttk.Entry(RightFrame, width=30)
+    ValPassEntry = ttk.Entry(RightFrame, width=30, show="•")
     ValPassEntry.place(x=150, y=200)
 
     ##register back to database
@@ -102,22 +98,19 @@ def Register():
         Pass = PassEntry.get()
 
         DataBase.cursor.execute("""
-            SELECT user FROM Users
-            """)
-        for  UserVerificaion in DataBase.cursor:
-          print (UserVerificaion)
-##rever 
+            SELECT 1 FROM Users WHERE user = ?
+            """, (User,))
+        UserExists = DataBase.cursor.fetchone() is not None
         if (Name == "" or Email == "" or User == "" or Pass == "" ):
             messagebox.showerror(title='Register Error', message="Fill in all fields") 
         elif(PassOn != PassTwo):
              messagebox.showerror(title='Password Error!',  message='Password Error!')
-        elif(User in UserVerificaion): 
-            print('ok')
+        elif(UserExists):
             messagebox.showerror(title='User Exist',  message='User Exist')        
         else:
             DataBase.cursor.execute("""
             INSERT INTO Users(Name, Email, user, password)VALUES(?,?,?,?)
-            """,(Name, Email, User, Pass))
+            """,(Name, Email, User, DataBase.hash_password(Pass)))
             DataBase.conm.commit()
             messagebox.showinfo(title='Cadastro Efetuado',  message='Cadastro Efetuado')
         
