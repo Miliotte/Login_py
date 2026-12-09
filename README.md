@@ -1,15 +1,36 @@
-# <img alt="Miliotte-Python" height="30" width="40" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg"> Py Login Screen 
+# 🔐 Py Login Screen
 
-# 💻 Projeto: Py Login Screen 
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white) ![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
 
-Tela de login utilizando python, para cadastro de usuários no banco de dados e autenticação para login.
+Tela de **login e cadastro** de usuários feita com Python e Tkinter, com os dados salvos em SQLite.
 
-![2022-10-24 22-19-36](https://user-images.githubusercontent.com/62629414/197660783-ab2280e5-fdb2-4ac0-8a88-dd48f0f3ab36.gif)
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/62629414/197660783-ab2280e5-fdb2-4ac0-8a88-dd48f0f3ab36.gif" alt="Demonstração" width="70%">
+</p>
 
-## :rocket: Tecnologias
-Este projeto foi desenvolvido com as seguintes tecnologias:
+## 📌 Funcionalidades
 
-- [Python](https://www.python.org/) 
-- [SQLite](https://www.sqlite.org/index.html)
+- Cadastro de usuário (nome, e-mail, usuário e senha com confirmação)
+- Bloqueio de usuário duplicado
+- Login com verificação de senha
 
-Feito com :black_heart: by <a href="https://www.linkedin.com/in/ricardo-miliotte-cruz-a430a0166" target="_blank">Ricardo Militte</a>
+## 🔒 Segurança
+
+- As senhas **não são salvas em texto puro**: cada uma recebe um *salt* aleatório e é armazenada como hash **PBKDF2-SHA256** (600 mil iterações).
+- A comparação do hash é feita em tempo constante (`hmac.compare_digest`).
+- Todas as consultas ao banco são parametrizadas, sem risco de SQL injection.
+- O arquivo `Users.db` é criado localmente na primeira execução e não vai para o repositório.
+
+## ▶️ Como executar
+
+Precisa apenas do **Python 3** (Tkinter e SQLite já vêm com ele).
+
+```bash
+git clone https://github.com/Miliotte/Login_py.git
+cd Login_py
+python index.py
+```
+
+---
+
+Feito com :black_heart: por [Ricardo Miliotte](https://www.linkedin.com/in/ricardo-miliotte/)
